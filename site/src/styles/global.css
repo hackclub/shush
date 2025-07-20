@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+@theme {
+    --color-bg: #282828;
+    --color-red: #CB241E;
+    --color-green: #989719;
+    --color-yellow: #D79920;
+    --color-blue: #458588;
+    --color-purple: #B16286;
+    --color-aqua: #689D6A;
+    --color-grey: #A79A84;
+}
+
 @layer base {
     * {
         @apply text-white font-mono
@@ -10,11 +21,15 @@
     }
 
     h1 {
-        @apply text-xl font-bold
+        @apply text-xl font-bold bg-blue
     }
     
     h2 {
-        @apply text-lg font-bold
+        @apply text-lg font-bold bg-purple
+    }
+
+    b, strong {
+        @apply text-aqua
     }
 
     h2, h3 {
@@ -22,7 +37,7 @@
     }
 
     code { 
-        @apply bg-gray-700 p-1 rounded-sm
+        @apply bg-green p-1 rounded-sm
     }
 }
 

@@ -79,20 +79,22 @@ import "../styles/global.css"
 						if (keyCode == 13) {
 							e.preventDefault();
 							response = true
-							document.activeElement.innerHTML = parseCommands(document.activeElement.innerHTML)
+							if (document.activeElement.innerHTML != "<br>") {
+								document.activeElement.innerHTML = parseCommands(document.activeElement.innerHTML)
+							}
 						}
 					}
 				}
 			}
 		</script>
 	</head>
-	<body class = "bg-gray-900">
+	<body class = "bg-bg">
 		<main id = "main" class = "border-2 mx-10 mt-10 border-white h-[85vh] p-5 overflow-hidden" contenteditable="false">
 			<slot/>
 		</main>
-		<span class = "block px-10 pt-4" contenteditable="true" spellcheck="false" id = "input_field">
-			<p>W10: Warning: Changing a readonly file</p>
-			<p>Press ENTER or type command to continue</p>
+		<span class = "text-xs md:text-base block px-10 pt-4" contenteditable="true" spellcheck="false" id = "input_field">
+			<span class = "bg-red">W10: Warning: Changing a readonly file</span>
+			<p class = "text-green">Press ENTER or type command to continue</p>
 		</span>
 	</body>
 </html>
