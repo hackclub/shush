@@ -13,18 +13,28 @@ import "../styles/global.css"
 		<title>shush!</title>
 		<script>
 			// @ts-nocheck
+
+			function checkValid(keycode){ 
+				return (keycode > 47 && keycode < 58)   || // number keys
+				keycode == 32  || keycode == 13 || keycode == 59 || // spacebar & return key(s) (if you want to allow carriage returns)
+				(keycode > 64 && keycode < 91)   || // letter keys
+				(keycode > 95 && keycode < 112)  || // numpad keys
+				(keycode > 185 && keycode < 193) || // ;=,-./` (in order)
+				(keycode > 218 && keycode < 223);   // [\]' (in order)
+			}
 			let hasTypedIn = false
 			let response = false
 			let editAttempt = 0
+			let mostRecentKeyPress = null
 			document.addEventListener("keydown", keyDownTextField, false);
 			document.addEventListener("onpaste", stopRichPaste, false);
 
 			function parseCommands(command){
 				switch (command) {
-					case "qa":
-					case "qa!":
-					case "wq!":
-					case "wq":
+					case ":qa":
+					case ":qa!":
+					case ":wq!":
+					case ":wq":
 						return "No. You are stuck in Vim forever."
 					case "a": 
 						editAttempt += 1
@@ -60,14 +70,23 @@ import "../styles/global.css"
 
 			function keyDownTextField(e) {
 				let keyCode = e.keyCode;
-				if (document && document.activeElement && document.activeElement.id == "input_field" && document.activeElement.isContentEditable){
-					if (!hasTypedIn || response) {
+				mostRecentKeyPress = mostRecentKeyPress ? mostRecentKeyPress : e.key
+				console.log("msot recent", mostRecentKeyPress, "current", e.key)
+				if (["Meta", "Control", "Command", "Alt"].includes(mostRecentKeyPress)){ return };
+				if (["Meta", "Control", "Command", "Alt"].includes(e.key)){ return };
+				mostRecentKeyPress = e.key
+				console.log(mostRecentKeyPress)
+				const inputField = document.getElementById("input_field")
+				if (checkValid(keyCode)){
+				//if (document && document.activeElement && document.activeElement.id == "input_field" && document.activeElement.isContentEditable){
+					if ((!hasTypedIn || response)) {
 						e.preventDefault();
-						document.activeElement.innerText = String.fromCharCode(keyCode).toLowerCase()
-						const range = document.createRange()
+						inputField.innerText = e.key == "Enter" ? "" : e.key;
+
+						const range = document.createRange();
 						const selection = window.getSelection()
 								
-						range.setStart(document.activeElement, 1)
+						range.setStart(inputField, e.key == "Enter" ? 0 : 1)
 						range.collapse(true)
 								
 						selection.removeAllRanges()
@@ -79,13 +98,14 @@ import "../styles/global.css"
 						if (keyCode == 13) {
 							e.preventDefault();
 							response = true
-							if (document.activeElement.innerHTML != "<br>") {
-								document.activeElement.innerHTML = parseCommands(document.activeElement.innerHTML)
+							if (inputField.innerHTML != "<br>") {
+								inputField.innerHTML = parseCommands(inputField.innerText)
 							}
 						}
 					}
 				}
 			}
+			//}
 		</script>
 	</head>
 	<body class = "bg-bg">
