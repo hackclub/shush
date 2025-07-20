@@ -1,0 +1,99 @@
+---
+import "../styles/global.css"
+---
+
+<!doctype html>
+
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>shush!</title>
+		<script>
+			// @ts-nocheck
+			let hasTypedIn = false
+			let response = false
+			let editAttempt = 0
+			document.addEventListener("keydown", keyDownTextField, false);
+			document.addEventListener("onpaste", stopRichPaste, false);
+
+			function parseCommands(command){
+				switch (command) {
+					case "qa":
+					case "qa!":
+					case "wq!":
+					case "wq":
+						return "No. You are stuck in Vim forever."
+					case "a": 
+						editAttempt += 1
+						switch (editAttempt){
+							case 1:
+							case 2:
+								return "You can't edit this smh"
+							case 3: 
+								return "I'm telling you, this is a read-only file."
+							case 4:
+								return "bruh"
+							case 5:
+								let main = document.getElementById("main")!
+								main.contentEditable = "true";
+								return "nooo don't turn me into a <s>marketable plushie</s> editable file"
+							default:
+								return "-- INSERT --"
+						}
+					default:
+						return `E492: Not an editor command: ${command}`
+				}
+			}
+
+			function stopRichPaste(e){
+				var text = "";
+				if (e.clipboardData && e.clipboardData.getData) {
+				text = e.clipboardData.getData("text/plain");
+				} else if (window.clipboardData && window.clipboardData.getData) {
+				text = window.clipboardData.getData("Text");
+				}
+				document.execCommand("insertHTML", false, text);
+			}
+
+			function keyDownTextField(e) {
+				let keyCode = e.keyCode;
+				if (document && document.activeElement && document.activeElement.id == "input_field" && document.activeElement.isContentEditable){
+					if (!hasTypedIn || response) {
+						e.preventDefault();
+						document.activeElement.innerText = String.fromCharCode(keyCode).toLowerCase()
+						const range = document.createRange()
+						const selection = window.getSelection()
+								
+						range.setStart(document.activeElement, 1)
+						range.collapse(true)
+								
+						selection.removeAllRanges()
+						selection.addRange(range)
+				
+						hasTypedIn = true
+						response = false
+					} else {
+						if (keyCode == 13) {
+							e.preventDefault();
+							response = true
+							document.activeElement.innerHTML = parseCommands(document.activeElement.innerHTML)
+						}
+					}
+				}
+			}
+		</script>
+	</head>
+	<body class = "bg-gray-900">
+		<main id = "main" class = "border-2 mx-10 mt-10 border-white h-[85vh] p-5 overflow-hidden" contenteditable="false">
+			<slot/>
+		</main>
+		<span class = "block px-10 pt-4" contenteditable="true" spellcheck="false" id = "input_field">
+			<p>W10: Warning: Changing a readonly file</p>
+			<p>Press ENTER or type command to continue</p>
+		</span>
+	</body>
+</html>
+

@@ -1,0 +1,16 @@
+---
+import {Content as Guide } from '../components/guide.md'; 
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+    <div class = "flex flex-col">
+        <span class = "text-sm top-0 sticky m-3">
+        <h1 class = "float-left"># so you want to learn to make an ssh app</h1>
+        <a class = "text-sm float-right" href = "/">return home</a>
+        </span>
+    </div>
+    <div class = "overflow-y-auto h-full">
+        <Guide/>
+     </div>
+</Layout>

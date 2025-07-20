@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@layer base {
+    * {
+        @apply text-white font-mono
+    }
+    
+    a {
+        @apply underline underline-offset-4 hover:decoration-wavy
+    }
+
+    h1 {
+        @apply text-xl font-bold
+    }
+    
+    h2 {
+        @apply text-lg font-bold
+    }
+
+    h2, h3 {
+        @apply my-5
+    }
+
+    code { 
+        @apply bg-gray-700 p-1 rounded-sm
+    }
+}
+
+    #input_field {
+        border: none;
+        outline: none;
+    }
