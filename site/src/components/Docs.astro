@@ -3,7 +3,7 @@ import Collapsible from "./Collapsible.astro"
 
 const FAQ = [
     {
-    "question": "how do i deploy an app like this?",
+    "question": "how do i make an app like this?",
     "answer": "<p>you can't deploy ssh apps in the same way you would a website; you need access to a server or vps!</p>if you have access to one of your own, cool. if not, hack club's <a target = '_blank' href = 'https://hackclub.app'>nest</a> is a great option.<p>click here for a <a href = '/guide/creating'>guide</a> on testing and deploying your app.</p>"
     },
     {
@@ -12,7 +12,7 @@ const FAQ = [
     },
 ]
 ---
-<div id="docs" class = "overflow-y-auto h-[65vh] md:h-full flex items-center">
+<div id="docs" class = "overflow-y-auto max-h-[45vh] md:max-h-[80vh] md:h-full flex items-center">
 	<main class = "my-auto">
         <div class = "flex flex-col gap-4">
         <Collapsible title="what's ssh?">

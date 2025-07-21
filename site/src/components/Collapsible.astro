@@ -5,11 +5,11 @@ interface Props {
 const { title } = Astro.props;
 ---
 
-<div class = "border border-white border-dashed">
+<div class = "border border-aqua border-dashed">
     <label class="h-max">
       <input class="peer/showLabel absolute scale-0" type="checkbox" />
       <span class="block max-h-16 w-full overflow-hidden rounded-lg bg-light-100 px-4 dark:bg-palette-900 py-shadow-lg peer-checked/showLabel:max-h-fit">
-        <p class="flex h-16 cursor-pointer items-center font-bold">{title}</p>
+        <p class="flex h-16 cursor-pointer items-center font-bold text-yellow">{title}</p>
         <slot class = "m-5 overflow-auto *:text-xs" name="content" />   
         <br/>   
     </span>

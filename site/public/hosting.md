@@ -1,3 +1,6 @@
+---
+title: so you want to learn to make an ssh app pt. 2
+---
 ## basics
 It's cool and fun! I promise! This guide will be mainly oriented around Nest but I'll also add tips for if you're using your own server.
 
@@ -56,7 +59,7 @@ Clone your app's repository to Nest.
 
 Now, I do not know the specifics of your app. But somewhere in there you've definitely specified a port that your SSH server runs on. Run `nest get_port` to get a free port, then update your variables/code/whatever to this port. 
 
-Start your app. To keep it online all the time, use [Systemd](https://guides.hackclub.app/index.php/Systemd) - alternatively, use a Dockerfile (my preferred version). 
+Start your app. In order to keep it online all the time, use [Systemd](https://guides.hackclub.app/index.php/Systemd) - alternatively, you can set up [Docker](https://guides.hackclub.app/index.php/Docker) on Nest and create a Dockerfile.
 
 &nbsp;
 

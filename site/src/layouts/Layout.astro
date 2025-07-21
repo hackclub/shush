@@ -4,7 +4,7 @@ import "../styles/global.css"
 
 <!doctype html>
 
-<html lang="en">
+<html lang="en" id = "html">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
@@ -13,7 +13,18 @@ import "../styles/global.css"
 		<title>shush!</title>
 		<script>
 			// @ts-nocheck
-
+			function toggleCRT(){
+				const main = document.getElementById("html");
+				const crtEnabled = localStorage.getItem("crtEnabled") === "true";
+				if (crtEnabled) {
+					main.classList.remove("crt-effect");
+					localStorage.setItem("crtEnabled", "false");
+				} else {
+					main.classList.add("crt-effect");
+					localStorage.setItem("crtEnabled", "true");
+				}
+			}
+		
 			function checkValid(keycode){ 
 				return (keycode > 47 && keycode < 58)   || // number keys
 				keycode == 32  || keycode == 13 || keycode == 59 || // spacebar & return key(s) (if you want to allow carriage returns)
@@ -26,6 +37,13 @@ import "../styles/global.css"
 			let response = false
 			let editAttempt = 0
 			let mostRecentKeyPress = null
+
+			window.addEventListener("DOMContentLoaded", () => {
+				const main = document.getElementById("html");
+				if (localStorage.getItem("crtEnabled") === "true") {
+					main.classList.add("crt-effect");
+				}
+			});
 			document.addEventListener("keydown", keyDownTextField, false);
 			document.addEventListener("onpaste", stopRichPaste, false);
 
@@ -71,7 +89,6 @@ import "../styles/global.css"
 			function keyDownTextField(e) {
 				let keyCode = e.keyCode;
 				mostRecentKeyPress = mostRecentKeyPress ? mostRecentKeyPress : e.key
-				console.log("msot recent", mostRecentKeyPress, "current", e.key)
 				if (["Meta", "Control", "Command", "Alt"].includes(mostRecentKeyPress)){ return };
 				if (["Meta", "Control", "Command", "Alt"].includes(e.key)){ return };
 				mostRecentKeyPress = e.key
@@ -106,16 +123,21 @@ import "../styles/global.css"
 				}
 			}
 			//}
+			window.toggleCRT = toggleCRT
 		</script>
 	</head>
 	<body class = "bg-bg">
-		<main id = "main" class = "border-2 mx-10 mt-10 border-white h-[85vh] p-5 overflow-hidden" contenteditable="false">
+		<main id = "main" class = "relative border-2 mx-10 mt-10 border-white h-[85vh] p-5 overflow-hidden" contenteditable="false">
 			<slot/>
 		</main>
-		<span class = "text-xs md:text-base block px-10 pt-4" contenteditable="true" spellcheck="false" id = "input_field">
+
+		<div class = "flex flex-row justify-between px-10 pt-4">
+		<span class = "text-xs md:text-base" contenteditable="true" spellcheck="false" id = "input_field">
 			<span class = "bg-red">W10: Warning: Changing a readonly file</span>
 			<p class = "text-green">Press ENTER or type command to continue</p>
 		</span>
+			<button onclick="toggleCRT()" class = "hover:cursor-pointer inline border-2 border-white text-[10px] md:text-sm p-2">toggle crt effect</button>
+		</div>
 	</body>
 </html>
 
