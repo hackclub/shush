@@ -1,12 +1,15 @@
 ---
 title: so you want to learn to make an ssh app pt. 2
 ---
-## basics
-It's cool and fun! I promise! This guide will be mainly oriented around Nest but I'll also add tips for if you're using your own server.
 
+## intro
 First of all - do you have access to your own server? If not, sign up for [Nest](https://guides.hackclub.app), which is a shared Linux server for Hack Clubbers. (I'm a very big Nest fan, if you can't tell)
 
 You can do that by checking out [Quetzal](https://hackclub.slack.com/archives/D078JDWQ0RY), the Nest app on the Hack Club Slack. Make sure your identity has been verified as a high schooler on [identity.hackclub.com](https://identity.hackclub.com)
+
+When you set up **Quetzal** for using nest, it'll ask you for your SSH public key. This is the one with the `.pub` extension. 
+
+In the future, you'll come across a bunch of services which ask you for your SSH public key. This is safe to give out. What you should be keeping private is your aptly named private key, which is the other file.
 
 ## ssh keys
 *note: the [nest quickstart](https://guides.hackclub.app/index.php/Quickstart) will walk you through this.*
@@ -26,12 +29,6 @@ We use something called **SSH keys**!
 &nbsp;
 
 You've just generated two files in the ~/.ssh folder - collectively, they are an SSH key pair. One will have a `.pub` file extension and the other will not have anything (if you don't see this, you might need to enable viewing file extensions in file explorer/finder/whatever else).
-
-&nbsp;
-
-When you set up **Quetzal** for using nest, it'll ask you for your SSH public key. This is the one with the `.pub` extension. 
-
-In the future, you'll come across a bunch of services which ask you for your SSH public key. This is safe to give out. What you should be keeping private is your aptly named private key, which is the other file.
 
 &nbsp;
 

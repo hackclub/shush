@@ -15,13 +15,14 @@ import "../styles/global.css"
 			// @ts-nocheck
 			function toggleCRT(){
 				const main = document.getElementById("html");
-				const crtEnabled = localStorage.getItem("crtEnabled") === "true";
+				let crtEnabled = localStorage.getItem("crtEnabled") === "true";
 				if (crtEnabled) {
 					main.classList.remove("crt-effect");
 					localStorage.setItem("crtEnabled", "false");
 				} else {
 					main.classList.add("crt-effect");
 					localStorage.setItem("crtEnabled", "true");
+
 				}
 			}
 		
@@ -40,6 +41,10 @@ import "../styles/global.css"
 
 			window.addEventListener("DOMContentLoaded", () => {
 				const main = document.getElementById("html");
+				if (localStorage.getItem("crtEnabled") == null){
+					localStorage.setItem("crtEnabled", "true");
+				} 
+
 				if (localStorage.getItem("crtEnabled") === "true") {
 					main.classList.add("crt-effect");
 				}
@@ -50,6 +55,10 @@ import "../styles/global.css"
 			function parseCommands(command){
 				switch (command) {
 					case ":qa":
+					case ":q":
+					case ":x":
+					case ":exit":
+					case ":cq":
 					case ":qa!":
 					case ":wq!":
 					case ":wq":

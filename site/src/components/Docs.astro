@@ -4,11 +4,11 @@ import Collapsible from "./Collapsible.astro"
 const FAQ = [
     {
     "question": "how do i make an app like this?",
-    "answer": "<p>you can't deploy ssh apps in the same way you would a website; you need access to a server or vps!</p>if you have access to one of your own, cool. if not, hack club's <a target = '_blank' href = 'https://hackclub.app'>nest</a> is a great option.<p>click here for a <a href = '/guide/creating'>guide</a> on testing and deploying your app.</p>"
+    "answer": "<p>you can't deploy ssh apps in the same way you would a website; you need access to a server or vps!</p>if you have access to one of your own, cool. if not, click here for a <a href = '/guide/creating'>guide</a> on testing and deploying your app using <a target = '_blank' href = 'https://hackclub.app'>nest</a>."
     },
     {
     "question": "submitting",
-    "answer": "<p>you need a working, open source ssh app. bonus points if there's an actual. yk. website for whatever url it is that you ssh into!</p> <p>if you've got that, click here to submit your project!</p>"
+    "answer": "<p>you need a working, open source ssh app, with time spent on it tracked with <a target='_blank' href = 'https://hackatime.hackclub.com'>hackatime</a>, and an actual. yk. website for whatever url it is that you ssh into!</p> <p>if you've got that, click here to submit your project!</p>"
     },
 ]
 ---
@@ -17,8 +17,8 @@ const FAQ = [
         <div class = "flex flex-col gap-4">
         <Collapsible title="what's ssh?">
             <div slot = "content" class = "text-sm">
-                <p>ssh is a way of remotely connecting to a server - these are things like <a target = "_blank" href = "https://hackclub.app">nest</a>, laptop or a raspberry pi - through your terminal.</p>
-                <p>not sure what ssh looks like? try typing these into your terminal/command prommpt!</p>
+                <p>ssh is a way of remotely connecting to a server - these are things like <a target = "_blank" href = "https://hackclub.app">nest</a>, a VPS or a raspberry pi - through your terminal.</p>
+                <p>try typing these into your terminal if you're not sure!</p>
                 <div class = "flex flex-row flex-wrap *:border *:border-white *:border-dashed *:p-2 my-2 gap-2 text-xs">
                     <p>ssh devzat.hackclub.com</p>
                     <p>ssh sshtron.zachlatta.com</p>
