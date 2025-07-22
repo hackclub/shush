@@ -1,0 +1,12 @@
+services:
+  site:
+    build: site
+  server:
+    build: 
+      context: .
+      dockerfile: server/Dockerfile
+    ports: 
+      - "65535:2222"
+    volumes:
+      - ./site/public:/app/site/public
+    tty: true

@@ -21,7 +21,7 @@ For more cool links, check [here](https://github.com/moul/awesome-ssh) (and spec
 
 &nbsp;
 
-You don't have to go super low-level - for instance [Wish](https://github.com/charmbracelet/wish) is a framework made specifically for creating SSH apps! - but if you choose not to, a more complex and feature-rich SSH app is expected. 
+You don't have to go super low-level - for instance [Wish](https://github.com/charmbracelet/wish) is a framework made specifically for creating SSH apps! - but if you choose not to, don't just make an app which just prints stuff. A more complex and feature-rich SSH app is expected. 
 
 
 ## interfaces

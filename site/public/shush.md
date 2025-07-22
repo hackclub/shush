@@ -2,6 +2,8 @@
 
 **shush.hackclub.com | submissions close august 7th** 
 
+> ssh creating@hackclub.com -p 65535 || ssh hosting@hackclub.com -p 66535 
+
 you ship: an interactive app, game or tool that you can use with [ssh] 
 
 - ssh sshtron.zachlatta.com
