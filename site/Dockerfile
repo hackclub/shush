@@ -15,7 +15,9 @@ COPY . .
 
 RUN bun run build
 
-FROM httpd:2.4 AS runtime
-COPY --from=build /app/dist /usr/local/apache2/htdocs/
-EXPOSE 43215
+FROM busybox:1.35 as runtime
+
+COPY --from=build /app/dist ./
+
+CMD ["busybox", "httpd", "-f", "-v", "-p", "43215"]
 
