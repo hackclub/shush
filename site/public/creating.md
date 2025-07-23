@@ -52,13 +52,13 @@ Literally anything! Don't restrict yourself to basic CLI apps. You can get a lot
 
 Remember that your final app will be something that's online all (ish) of the time, so think about how this can be used to create cool interactive, multiplayer/multi-user experiences for others. 
 
-Also, consider how you'll be handling user inputs and interactions - in a typical app you'll want to redirect stdin and stdout from the server and to the client.
+Also, consider how you'll be handling user inputs and interactions (in a typical app you'll want to redirect stdin and stdout from the server and to the client) and other functionality like window resizing, which may be covered by the library you're using. 
 
-## a note on colours
+## notes
 
-If you intend on using colours to theme your app, note that some terminals can't render them correctly at all. Try printing `\u001b[32mfoobar\u001b[39m` to your console to see if your terminal does. If it's green, it does support colours.
-
-When SSHing, you may also need to run `export TERM=xterm-256color`/otherwise set the environment variable TERM to force colours in your session.
+- If you intend on using colours to theme your app, note that some terminals can't render them correctly at all. Try printing `\u001b[32mfoobar\u001b[39m` to your console to see if your terminal does. If it's green, it does support colours. When SSHing, you may also need to run `export TERM=xterm-256color`/otherwise set the environment variable TERM to force colours in your session.
+- If you are Dockerising your app, you'll probably need to set `tty: true` in your `docker-compose.yml` file for the app to work as intended.
+- You may come across `REMOTE HOST IDENTIFICATION` errors after you SSH for the first time, when testing locally. This is because your SSH server does not have a set host key of its own and will keep regenerating it every time it restarts, confusing SSH clients. To alleviate this, you can generate a SSH key in the directory of your SSH server (make sure that these are included in your .gitignore) and instruct your SSH server to use that, or use an existing SSH key.
 
 ## other resources
 
