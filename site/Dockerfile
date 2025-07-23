@@ -15,7 +15,5 @@ COPY . .
 
 RUN bun run build
 
-WORKDIR /app/dist
-
 CMD ["bun", "run", "astro", "preview", "--host", "0.0.0.0", "--port", "8000"]
 
