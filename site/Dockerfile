@@ -15,10 +15,12 @@ COPY . .
 
 RUN bun run build
 
-FROM nginx:stable-alpine3.17 as final
+FROM python:3.12-slim-bookworm AS runtime
 
-COPY nginx.conf /etc/nginx/nginx.conf
+COPY --from=build /app/dist ./dist
 
-COPY --from=build /app/dist /usr/share/nginx/html
+WORKDIR /app/dist
 
-EXPOSE 4321
+EXPOSE 8000
+
+CMD ["python", "-m", "http.server"]
