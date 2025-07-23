@@ -15,5 +15,10 @@ COPY . .
 
 RUN bun run build
 
-CMD ["bun", "run", "astro", "preview", "--host", "0.0.0.0", "--port", "8000"]
+FROM nginx:stable-alpine3.17 as final
 
+COPY nginx.conf /etc/nginx/nginx.conf
+
+COPY --from=build /app/dist /usr/share/nginx/html
+
+EXPOSE 4321
