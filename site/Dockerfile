@@ -17,7 +17,11 @@ RUN bun run build
 
 FROM busybox:1.35 as runtime
 
-COPY --from=build /app/dist ./
+COPY --from=build /app/dist ./dist
 
-CMD ["busybox", "httpd", "-f", "-v", "-p", "43215"]
+WORKDIR /app/dist
+
+RUN bun run astro preview --host 0.0.0.0
+
+CMD ["busybox", "httpd", "-f", "-v", "-p", "3000"]
 

@@ -1,6 +1,8 @@
 services:
   site:
     build: site
+    ports:
+      - "3456:3000"
   server:
     build: 
       context: .
