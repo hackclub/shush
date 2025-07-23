@@ -15,13 +15,13 @@ COPY . .
 
 RUN bun run build
 
-FROM busybox:1.35 as runtime
+FROM python:3.12-slim-bookworm AS runtime
 
 COPY --from=build /app/dist ./dist
 
 WORKDIR /app/dist
 
-RUN bun run astro preview --host 0.0.0.0
+EXPOSE 8000
 
-CMD ["busybox", "httpd", "-f", "-v", "-p", "3000"]
+CMD ["python", "-m", "http.server"]
 
