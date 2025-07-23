@@ -17,7 +17,7 @@ FROM gcr.io/distroless/base-debian11 AS build-release-stage
 
 COPY --from=build-stage /shush /shush
 
-COPY server/id_ed25519 ./
+# COPY server/id_ed25519 ./
 
 COPY ../site/public ./site/public
 
