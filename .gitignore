@@ -1,3 +1,6 @@
+server/id_ed25519
+server/id_ed25519.pub
+
 # build output
 dist/
 
