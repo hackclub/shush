@@ -2,9 +2,6 @@ ARG BUN_VERSION=1.2.2
 ARG NODE_VERSION=23.7.0
 FROM imbios/bun-node:${BUN_VERSION}-${NODE_VERSION}-slim AS build
 
-RUN apt-get update
-RUN apt-get install --no-install-recommends -y bash
-
 WORKDIR /app
 COPY package.json bun.lock ./
 
