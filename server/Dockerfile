@@ -3,6 +3,9 @@
 # Build the application from source
 FROM golang:latest AS build-stage
 
+RUN apt-get update
+RUN apt-get install --no-install-recommends -y bash
+
 WORKDIR /app/server
 COPY server/go.mod server/go.sum ./
 RUN go mod download 
