@@ -11,5 +11,5 @@ services:
       - "65535:2222"
     volumes:
       - ./site/public:/app/site/public
-      - ./:/app/server
+      - ./server:/app/server
     tty: true
