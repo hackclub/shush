@@ -14,9 +14,9 @@ RUN bun run build
 
 FROM python:3.12-slim-bookworm AS runtime
 
-COPY --from=build /app/dist /app/dist
+COPY --from=build /app/dist ./
 
-WORKDIR /app/dist
+WORKDIR /
 
 EXPOSE 8000
 
