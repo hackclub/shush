@@ -1,6 +1,7 @@
 services:
   ssh-keygen:
     image: alpine:latest
+    restart: "no"
     volumes:
       - ./server:/github.com/phthallo/shush/server
     command: > 
