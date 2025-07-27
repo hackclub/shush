@@ -1,15 +1,32 @@
 services:
+  ssh-keygen:
+    image: alpine:latest
+    volumes:
+      - ./server:/github.com/phthallo/shush/server
+    command: > 
+      sh -c "
+      apk add --no-cache openssh-keygen &&
+      if [ ! -f /github.com/phthallo/shush/id_ed25519 ]; then
+        ssh-keygen -t ed25519 -f /github.com/phthallo/shush/id_ed25519 -N '' &&
+        chmod 600 /github.com/phthallo/shush/id_ed25519 &&
+        echo 'SSH key generated successfully'
+      else
+        echo 'SSH key already exists'
+      fi"
   site:
     build: site
     ports:
       - "3456:4321"
   server:
+    depends_on:
+      ssh-keygen:
+        condition: service_completed_successfully
     build: 
       context: .
       dockerfile: server/Dockerfile
     ports: 
       - "65535:2222"
     volumes:
-      - ./site/public:/app/site/public
-      - ./server:/app/server
+      - ./site/public:/github.com/phthallo/shush/site/public
+      - ./server:/github.com/phthallo/shush/server
     tty: true
