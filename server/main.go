@@ -107,20 +107,6 @@ func retrieveDoc(title string) string {
 }
 
 func main() {
-	    wd, _ := os.Getwd()
-    fmt.Printf("Current working directory: %s\n", wd)
-    
-    if _, err := os.Stat("id_ed25519"); os.IsNotExist(err) {
-        fmt.Printf("SSH key not found at: %s/id_ed25519\n", wd)
-        if _, err := os.Stat("/app/server/id_ed25519"); os.IsNotExist(err) {
-            fmt.Printf("SSH key not found at: /app/server/id_ed25519\n")
-        } else {
-            fmt.Printf("SSH key found at: /app/server/id_ed25519\n")
-        }
-    } else {
-        fmt.Printf("SSH key found at: %s/id_ed25519\n", wd)
-    }
-    
 	files := listDocs()
 	ssh.Handle(func(s ssh.Session) {
 		fmt.Printf("\033[34mALERT:\033[0m %s attempted connection from %s\n", s.User(), s.RemoteAddr())		

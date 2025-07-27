@@ -7,13 +7,14 @@ services:
     command: > 
       sh -c "
       apk add --no-cache openssh-keygen &&
-      if [ ! -f /github.com/phthallo/shush/id_ed25519 ]; then
-        ssh-keygen -t ed25519 -f /github.com/phthallo/shush/id_ed25519 -N '' &&
+      if [ ! -f /github.com/phthallo/shush/server/id_ed25519 ]; then
+        ssh-keygen -t ed25519 -f /github.com/phthallo/shush/server/id_ed25519 -N '' &&
         chmod 600 /github.com/phthallo/shush/id_ed25519 &&
         echo 'SSH key generated successfully'
       else
         echo 'SSH key already exists'
-      fi"
+      fi
+      exit 0"
   site:
     build: site
     ports:
