@@ -14,10 +14,8 @@ RUN bun run build
 
 FROM python:3.12-slim-bookworm AS runtime
 
-COPY --from=build /app/dist ./
-
-WORKDIR /
+COPY --from=build /app/dist /app/dist
 
 EXPOSE 8000
 
-CMD ["python", "-m", "http.server"]
+CMD ["sh", "-c", "cd /app/dist && python -m http.server"]
