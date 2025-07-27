@@ -16,7 +16,7 @@ services:
   site:
     build: site
     ports:
-      - "3456:4321"
+      - "3456:8000"
   server:
     depends_on:
       ssh-keygen:

@@ -14,7 +14,7 @@ RUN bun run build
 
 FROM python:3.12-slim-bookworm AS runtime
 
-COPY --from=build /app/dist ./dist
+COPY --from=build /app/dist /app/dist
 
 WORKDIR /app/dist
 

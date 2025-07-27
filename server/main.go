@@ -110,10 +110,8 @@ func main() {
 	    wd, _ := os.Getwd()
     fmt.Printf("Current working directory: %s\n", wd)
     
-    // Check if key exists
     if _, err := os.Stat("id_ed25519"); os.IsNotExist(err) {
         fmt.Printf("SSH key not found at: %s/id_ed25519\n", wd)
-        // Try absolute path
         if _, err := os.Stat("/app/server/id_ed25519"); os.IsNotExist(err) {
             fmt.Printf("SSH key not found at: /app/server/id_ed25519\n")
         } else {
