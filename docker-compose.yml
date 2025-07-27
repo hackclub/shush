@@ -1,9 +1,7 @@
 services:
   ssh-keygen:
     image: alpine:latest
-    deploy:
-      restart_policy:
-        condition: none
+    restart: "no"   
     volumes:
       - ./server:/github.com/phthallo/shush/server
     command: > 
@@ -21,6 +19,9 @@ services:
     ports:
       - "3456:8000"
   server:
+    depends_on:
+      ssh-keygen:
+        condition: service_completed_successfully
     build: 
       context: .
       dockerfile: server/Dockerfile
