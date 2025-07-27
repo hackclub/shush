@@ -1,7 +1,9 @@
 services:
   ssh-keygen:
     image: alpine:latest
-    restart: "no"
+    deploy:
+      restart_policy:
+        condition: none
     volumes:
       - ./server:/github.com/phthallo/shush/server
     command: > 
@@ -13,9 +15,7 @@ services:
         echo 'SSH key generated successfully'
       else
         echo 'SSH key already exists'
-        exit 1
-      fi
-      exit 0"
+      fi"
   site:
     build: site
     ports:
