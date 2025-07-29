@@ -46,7 +46,7 @@ Literally anything! Don't restrict yourself to basic CLI apps. You can get a lot
 - Games ([`ssh -p 8080 -l magnetic magneticscrolls.net`](https://magneticscrolls.net), [`ssh sshtron.zachlatta.com`](https://github.com/zachlatta/sshtron))
 - Chatrooms ([`ssh devzat.hackclub.com`](https://github.com/quackduck/devzat), [`ssh ssh.chat`](https://github.com/shazow/ssh-chat))
 - CTF-style challenges ([`ssh bandit0@bandit.labs.overthewire.org -p 2220`](https://overthewire.org/wargames/))
-- Other things ([`ssh guestbook.phthallo.com -p 2222`](https://github.com/phthallo/guestbook))
+- Other things ([`ssh guestbook.phthallo.com -p 2222`](https://github.com/phthallo/guestbook), [`Sylviettee/ssh-llm`](https://codeberg.org/Sylviettee/ssh-llm))
 
 &nbsp;
 

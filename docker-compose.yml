@@ -18,7 +18,7 @@ services:
   site:
     build: site
     ports:
-      - "3456:8000"
+      - "${SITE_PORT:-3456}:8000"
   server:
     depends_on:
       ssh-keygen:
@@ -27,7 +27,7 @@ services:
       context: .
       dockerfile: server/Dockerfile
     ports: 
-      - "65535:2222"
+      - "${SSH_PORT:-65535}:2222"
     volumes:
       - ./site/public:/github.com/phthallo/shush/site/public
       - ./server:/github.com/phthallo/shush/server
