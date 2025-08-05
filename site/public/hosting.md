@@ -36,7 +36,9 @@ Behind the scenes, Nest is adding your public key to the ~/.ssh/authorized_keys 
 
 ## how 2 ssh
 
-when you first try out Nest, you're able to SSH with the command `ssh <username>@hackclub.app`. The username obviously represents you! The domain hackclub.app resolves to an IP address (IPv4 - 37.27.51.34 and IPv6 - 2a01:4f9:3081:399c::4 if you're curious). The SSH server by default is on port 22, but you can specify a specific port by appending `-p <port>` to the command. This is what we're going to use for Shush.
+when you first try out Nest, you're able to SSH with the command `ssh <username>@hackclub.app`. The username obviously represents you! If you do *not* specify a username when you SSH, it will default to the username of the user you're logged in with. It's possible to customise (and lots of apps do) the behaviour of SSH apps when certain usernames are used - for instance, running `ssh hosting@hackclub.com -p 65535` will show the guide you're reading right now, but swapping out the username for `creating` will show (presumably) the guide you just read. Other apps may render other custom behaviour, use the username that was specified in the app somewhere, or just block connections that don't come from a certain username.
+
+The domain hackclub.app resolves to an IP address (IPv4 - 37.27.51.34 and IPv6 - 2a01:4f9:3081:399c::4 if you're curious). The SSH server by default is on port 22, but you can specify a specific port by appending `-p <port>` to the command. This is what we're going to use for Shush.
 
 ## things to know about nest
 

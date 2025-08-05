@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 
-export const guide = (await getCollection('guide')).filter((page) => page.id != "shush");
+export const guide = (await getCollection('guide')).filter((page) => page.id != "shush").sort();
 
 export async function getStaticPaths() {
   return guide.map(page => ({
