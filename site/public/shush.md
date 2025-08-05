@@ -1,6 +1,6 @@
 # shush!
 
-**shush.hackclub.com | submissions close august 15th** 
+**shush.hackclub.com | submissions close august xth** 
 
 > ssh creating@hackclub.com -p 65535 || ssh hosting@hackclub.com -p 66535 
 
