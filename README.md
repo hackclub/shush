@@ -1,5 +1,9 @@
 # shush!
 
+```
+ssh shush.hackclub.com -p 5555
+```
+
 you ship: an interactive app, game or tool that you can use with [ssh] 
 
 - ssh sshtron.zachlatta.com
@@ -8,7 +12,7 @@ you ship: an interactive app, game or tool that you can use with [ssh]
 
 make it creative. build something cool!
 
-we ship: [?]
+we ship: stuff :thumbup:
 
 
 ## Development

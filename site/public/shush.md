@@ -1,8 +1,8 @@
 # shush!
 
-**shush.hackclub.com | submissions close august xth** 
+**shush.hackclub.com | submissions close august 24th** 
 
-> ssh creating@hackclub.com -p 65535 || ssh hosting@hackclub.com -p 66535 
+> ssh creating@shush.hackclub.com -p 5555 || ssh hosting@shush.hackclub.com -p 5555
 
 you ship: an interactive app, game or tool that you can use with [ssh] 
 

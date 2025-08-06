@@ -34,7 +34,7 @@ To submit, you should have the following:
 
 - [ ] Time tracked on [Hackatime](https://hackatime.hackclub.com)
 - [ ] Your code in an open-source repository on GitHub or another Git host
-- [ ] Your app publicly accessible over SSH at a domain (sorry, no IP addresses!) - whether that be on Nest or elsewhere.  
+- [ ] Your app publicly accessible over SSH at a domain - whether that be on Nest or elsewhere.  
 
 &nbsp;
 
