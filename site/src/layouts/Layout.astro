@@ -1,5 +1,10 @@
 ---
 import "../styles/global.css"
+interface Props {
+	className?: string
+}
+
+const { className } = Astro.props
 ---
 
 <!doctype html>
@@ -136,7 +141,7 @@ import "../styles/global.css"
 		</script>
 	</head>
 	<body class = "bg-bg">
-		<main id = "main" class = "relative border-2 mx-10 mt-10 border-white h-[85vh] p-5 overflow-hidden" contenteditable="false">
+		<main id = "main" class = {`relative border-2 mx-10 mt-10 border-white h-[85vh] p-5 overflow-y-auto md:overflow-hidden ${className}`} contenteditable="false">
 			<slot/>
 		</main>
 

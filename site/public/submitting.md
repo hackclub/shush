@@ -4,9 +4,8 @@ title: submitting your app
 
 ## prizes
 
-All submissions will receive a sticker sheet, with special tiered prizes being unlocked at hour intervals afterwards.
+All submissions will receive a sticker sheet!
 
-You can receive a maximum of one tiered prize.
 
 &nbsp;
 
@@ -14,9 +13,15 @@ You can receive a maximum of one tiered prize.
     <div class = "flex flex-col justify-between">
         <ul class = "basis-3/5 list-inside !list-decimal border-2 border-white p-2 my-2">
             <li>[all submissions] Shush sticker sheet!</li>
-            <li>[5 hours] $25 in Hetzner credits so you can get your own VPS</li>
-            <li>[8 hours] Raspberry Pi Zero 2 W with 64 GB SD card + a domain that's under $10 for you to host your SSH app on</li>
-            <li>[12 hours] Crocheted Tux plushie (Red fedora, Red Hat, or standard edition) / Crocheted Moby Dock plushie</li>
+            <li>Then, you can choose between: <ul> 
+                <li>
+                Raspberry Pi Zero 2 W with 64 GB SD card + a domain that's under $10 for you to host your SSH app and other projects
+                </li>
+                <li>
+                Heztner/other provider credits to get your own VPS.
+                </li>
+            </ul></li>
+            <li>Submissions that go above and beyond will also get a crocheted Tux plushie (Red fedora, Red Hat, or standard edition) or a crocheted Moby Dock plushie</li>
         </ul>
         <i>look at these dapper guys!!</i>
     </div>
@@ -34,7 +39,7 @@ To submit, you should have the following:
 
 - [ ] Time tracked on [Hackatime](https://hackatime.hackclub.com)
 - [ ] Your code in an open-source repository on GitHub or another Git host
-- [ ] Your app publicly accessible over SSH at a domain - whether that be on Nest or elsewhere.  
+- [ ] Your app publicly accessible over SSH at a domain - whether that be on Nest or elsewhere (no IPs, sorry - something more permanent!)   
 
 &nbsp;
 

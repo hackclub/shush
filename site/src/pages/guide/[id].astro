@@ -2,33 +2,40 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 
-export const guide = (await getCollection('guide')).filter((page) => page.id != "shush").sort();
+export const guide = (await getCollection('guide')).filter((page) => page.id != "shush").sort((a, b) => a.id.localeCompare(b.id));
 
 export async function getStaticPaths() {
-  return guide.map(page => ({
-    params: { id: page.id },
-    props: { page },
+  return guide.map((page, index) => ({
+    params: { id: page.id},
+    props:  Object.assign({}, page, {index: index}),
   }));
 }
-const { page } = Astro.props;
+
+const page = Astro.props;
+
 const { Content } = await render(page);
 ---
 <Layout>
-    <div class = "flex flex-col">
-        <span class = "text-sm justify-between flex flex-row gap-4">
-              {guide.map((page, index) => 
-                <a class = "" href = {`/guide/${page.id}`}>{index + 1}. {page.id}</a>
+    <div class = "flex flex-col h-max">
+        <span class = "text-sm justify-between items-center flex flex-row gap-4 *:no-underline px-2 pb-2">
+              {guide.map((pg, index) => 
+                <a class = {page.id == pg.id ? "bg-blue" : ""} href = {`/guide/${pg.id}`}><span>{index + 1}. </span><span class = "hidden md:visible md:inline">{pg.id}</span></a>
                 )}
-                <a class = "" href = "/">return home</a>
+                <a class = "" href = "/">
+                  <span class = "hidden md:visible md:inline">return home</span>
+                  <span class = "visible md:hidden">~/</span>
+                </a>
           </span>
-        <span class = "text-sm top-0 sticky my-3 flex flex-col md:flex-row justify-between">
-          <h1 class = "float-left">{page.data.title}</h1>
-        </span>
-        <hr class = "border"/>
+
+        <hr class = "border -mx-5"/>
     </div>
-    <div class = "overflow-y-auto h-[66vh] md:h-[70vh] pb-4">
+    <div class = "overflow-y-scroll h-[68vh] md:h-[70vh] py-4 md:pt-0 bg-bg flex flex-col">
+      <h1 class = "visible md:hidden">{page.data.title}</h1>
         <Content/>
      </div>
-    <hr class = "border"/>
-
+    <hr class = "border -mx-5"/>
+    <div class = "flex flex-row justify-between pt-3 pb-0">
+      {page.index == 0 ? "previous" : <a href = {`/guide/${guide[page.index - 1]["id"]}`}>previous</a>}
+      {page.index == guide.length - 1 ? "next" : <a href = {`/guide/${guide[page.index + 1]["id"]}`}>next</a>}
+    </div>
 </Layout>

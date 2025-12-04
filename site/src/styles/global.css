@@ -17,7 +17,7 @@
     }
     
     a {
-        @apply underline underline-offset-4 hover:decoration-wavy
+        @apply underline underline-offset-4 hover:decoration-wavy hover:bg-blue
     }
 
     h1 {
@@ -42,6 +42,18 @@
 
     ul {
         @apply list-inside list-disc
+    }
+
+    table, th, td {
+        @apply border-2 border-white p-2 my-4 table-fixed w-full
+    }
+
+    td {
+        @apply px-4
+    }
+
+    p {
+        @apply text-sm md:text-base
     }
 }
 
